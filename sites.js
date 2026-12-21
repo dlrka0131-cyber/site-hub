@@ -10,6 +10,7 @@ const PARTS = [
 // 같은 사이트를 저학년·고학년 둘 다 넣어도 됨 (찾기에서는 하나만 보임)
 const S = {
   playground: { title: '코딩 놀이터', repo: 'coding-playground', tag: '연습', desc: '마우스·키보드, 좌표·엔트리 블록·코드 바꾸기 연습 모음', icon: 'play' },
+  crayon: { title: '크레용 스케치북', repo: 'crayon-sketchbook', tag: '그림판 연습', desc: '연필·지우개·도형·채우기·글자 도구를 미션 11개로 익히고 자유롭게 그리기 (1~2학년)', icon: 'crayon' },
   macaron: { title: '마카롱 타자연습', repo: 'macaron-typing', tag: '연습', desc: '한글·영어 자리 익히기와 긴 글 타자', icon: 'keyboard' },
   koko: { title: '코코의 코드 탐험', repo: 'koko-code', tag: '3D 게임', desc: '네모 상자 코코와 블록 기차로 사계절 섬 50단계를 여행하는 코딩 게임 (1~2학년)', icon: 'robot' },
   dotori: { title: '도토리 코딩', repo: 'block-class', tag: '수업', desc: '블록을 끼워 맞추며 엔트리 코딩 배우기 (2학년)', icon: 'acorn' },
@@ -26,8 +27,8 @@ const GROUPS = [
     { title: '신나는 AI 코딩 캠프', repo: 'AI_Class', tag: '5학년 수업', desc: '8차시 AI 캠프 — 클린봇·모럴 머신·미래 직업 번역기 등 차시별 활동', icon: 'spark' },
     { title: 'AI 디지털 리터러시', repo: 'AI_literacy', tag: '6학년 수업', desc: 'AI·디지털 세상을 바르게 쓰는 법 수업', icon: 'book' },
   ]},
-  // 방과후 저학년 — 3월 순서: 마우스·키보드 → 타자 → 코코 → (스크래치주니어) → 도토리
-  { part: 'low', k: '#f5d87b', name: '블록 코딩·타자', note: '순서대로', sites: [S.playground, S.macaron, S.koko, S.dotori] },
+  // 방과후 저학년 — 3월 순서: 마우스·키보드 → 그림판(크레용 스케치북) → 타자 → 코코 → (스크래치주니어) → 도토리
+  { part: 'low', k: '#f5d87b', name: '블록 코딩·타자', note: '순서대로', sites: [S.playground, S.crayon, S.macaron, S.koko, S.dotori] },
   { part: 'low', k: '#f6bf98', name: '블록크래프트', note: '3D 블록 게임', sites: [S.craft, S.joseon, S.craftCoding] },
   // 방과후 고학년
   { part: 'high', k: '#b5dcc6', name: '파이썬 거북이', note: '', sites: [
@@ -54,6 +55,7 @@ const GROUPS = [
 ];
 
 const ICONS = {
+  crayon: '<path d="M14.5 4.5l5 5L9 20H4v-5z"/><path d="M12 7l5 5"/><path d="M4 15l5 5"/>',
   acorn: '<path d="M6 10h12"/><path d="M7 10c0 6 3 10 5 10s5-4 5-10"/><path d="M6 10c0-3 3-5 6-5s6 2 6 5"/><path d="M12 5V3"/>',
   giwa: '<path d="M2 9c3 1 5-2 10-5 5 3 7 6 10 5"/><path d="M5 9v11M19 9v11M3 20h18M9 20v-6h6v6"/>',
   cube: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
