@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>lalaclass · 수업 사이트 모아보기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Dongle:wght@700&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'POP'; src: url('ONE-Mobile-POP.woff2') format('woff2'); font-display: swap; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Pretendard', sans-serif; min-height: 100vh; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #ffd54a; outline-offset: 3px; }
+footer { text-align: center; font-family: 'Dongle', sans-serif; font-weight: 700; font-size: 25px; line-height: 1; padding: 30px 0 40px; }
+
+/* 교실 칠판 — 참고 그림의 칠판 초록·나무 틀·파스텔 분필 */
+:root { --board: #42564f; --frame: #725f48; --chalk: #f8f7f2; --mist: #bed7e8; }
+body {
+  color: var(--chalk);
+  background:
+    radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(0,0,0,.22) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--board);
+  background-attachment: fixed;
+  border-top: 14px solid var(--frame); border-bottom: 14px solid var(--frame);
+}
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+header { padding: 56px 0 30px; text-align: center; }
+header .lead { font-size: 17px; color: var(--mist); margin-bottom: 14px; }
+header { position: relative; }
+.doodle { position: absolute; pointer-events: none; filter: url(#chalk); opacity: .9; }
+.doodle svg { width: 100%; height: 100%; overflow: visible; }
+.doodle * { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.d-robot { left: -14px; top: 40px; width: 96px; height: 120px; transform: rotate(-6deg); }
+.d-code { left: 92px; top: 14px; width: 70px; height: 40px; transform: rotate(-10deg); }
+.d-star { left: 92px; top: 140px; width: 34px; height: 34px; }
+.d-spark1 { left: -34px; top: 14px; width: 22px; height: 22px; }
+.d-turtle { right: -16px; top: 76px; width: 130px; height: 90px; transform: rotate(4deg); }
+.d-cube { right: 132px; top: 104px; width: 54px; height: 58px; transform: rotate(8deg); }
+.d-heart { left: -20px; top: 180px; width: 28px; height: 26px; }
+.d-loop { right: -24px; top: 192px; width: 90px; height: 44px; }
+@media (max-width: 1100px) { .doodle { display: none; } }
+/* 넓은 화면에서는 제목 옆 그림을 화면 양끝 쪽으로 더 밀어내기 */
+.d-robot, .d-code, .d-star, .d-spark1, .d-heart, .d-turtle, .d-cube, .d-loop { --push: min(260px, max(0px, (100vw - 1180px) / 2 * .7)); }
+.d-robot, .d-code, .d-star, .d-spark1, .d-heart { margin-left: calc(var(--push) * -1); }
+.d-turtle, .d-cube, .d-loop { margin-right: calc(var(--push) * -1); }
+.wrap { position: relative; }
+html, body { overflow-x: hidden; }
+.doodle.tree { display: none; --m: calc((100vw - 1180px) / 2); right: calc(30px - var(--m)); bottom: 60px; width: min(240px, calc(var(--m) - 60px)); height: auto; aspect-ratio: 260 / 520; }
+@media (min-width: 1600px) { .doodle.tree { display: block; } }
+.doodle.side { display: none; }
+@media (min-width: 1560px) { .doodle.side { display: block; } }
+
+h1 { font-family: 'POP'; font-weight: normal; font-size: 64px; letter-spacing: -1px; line-height: 1.15; filter: url(#chalk); }
+h1 .w { position: relative; display: inline-block; margin: 0 .12em; }
+h1 .w1 { color: var(--chalk); }
+h1 .w2 { color: var(--chalk); }
+h1 .w svg { position: absolute; left: -4%; bottom: -10px; width: 108%; height: 16px; overflow: visible; }
+h1 .w svg path { fill: none; stroke-width: 7; stroke-linecap: round; opacity: .75; }
+h1 .w1 svg path { stroke: #f5d87b; }
+h1 .w2 svg path { stroke: #f5d87b; }
+.tools { position: absolute; top: 18px; right: 0; z-index: 3; }
+.search { width: 230px; padding: 8px 14px 8px 36px; border-radius: 999px; border: 1.5px solid rgba(248,247,242,.35); background: #36473f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23bed7e8' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.5 4.5'/%3E%3C/svg%3E") no-repeat 12px 50% / 16px; color: var(--chalk); font: inherit; font-size: 14px; }
+.search::placeholder { color: var(--mist); }
+.tabs { display: flex; gap: 18px; justify-content: center; align-items: center; flex-wrap: wrap; margin: 4px 0 44px; }
+.tabs button { position: relative; font-family: 'POP'; font-size: 27px; padding: 12px 24px; border: 0; background: none; cursor: pointer; color: color-mix(in srgb, var(--k) 85%, var(--chalk)); opacity: .8; transition: opacity .15s; }
+.tabs button:hover { opacity: 1; }
+.tabs button[aria-selected="true"] { opacity: 1; color: var(--k); }
+.tabs .ring { position: absolute; inset: -4px -10px; width: calc(100% + 20px); height: calc(100% + 8px); fill: none; stroke: var(--k); stroke-width: 3.2; stroke-linecap: round; filter: url(#chalk); overflow: visible; display: none; }
+.tabs button[aria-selected="true"] .ring { display: block; }
+.tabs .ring path { stroke-dasharray: 300; stroke-dashoffset: 0; animation: chalkDraw .4s ease-out; }
+@keyframes chalkDraw { from { stroke-dashoffset: 300; } }
+.tabs .sep { width: 2px; height: 30px; margin: 0 4px; border-radius: 2px; background: rgba(248,247,242,.28); }
+@media (prefers-reduced-motion: reduce) { .tabs .ring path { animation: none; } }
+section { margin-bottom: 46px; }
+h2 { position: relative; display: inline-block; font-family: 'POP'; font-weight: normal; font-size: 28px; color: var(--k); margin-bottom: 24px; filter: url(#chalk); }
+h2 svg { position: absolute; left: 0; bottom: -10px; width: 100%; height: 10px; overflow: visible; }
+h2 svg path { fill: none; stroke: var(--k); stroke-width: 3.5; stroke-linecap: round; opacity: .8; }
+h2 small { font-family: 'Pretendard'; font-size: 14px; color: var(--mist); margin-left: 10px; font-weight: 600; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px 18px; }
+.card { position: relative; display: block; padding: 24px 20px 18px; background: #fbf9f1; color: #26332f; border-radius: 4px; text-decoration: none; box-shadow: 0 2px 0 rgba(0,0,0,.08), 0 8px 18px rgba(0,0,0,.25); transition: transform .15s; }
+.card::before { content: ''; position: absolute; top: -9px; left: 50%; width: 74px; height: 20px; margin-left: -37px; background: var(--k); opacity: .9; transform: rotate(-3deg); border-radius: 2px; }
+.card:nth-child(even)::before { transform: rotate(2.5deg); }
+.card:hover { transform: translateY(-3px) rotate(-.4deg); }
+.card .top { display: flex; align-items: center; gap: 12px; }
+.card .ic { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--k); display: grid; place-items: center; }
+.card .ic svg { width: 24px; height: 24px; fill: none; stroke: #2a3632; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.card h3 { font-size: 19px; font-weight: 800; letter-spacing: -.4px; line-height: 1.3; color: #1d2724; word-break: keep-all; }
+.card .tag { display: inline-block; margin-top: 4px; padding: 2px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: #2a3632; background: color-mix(in srgb, var(--k) 55%, #fff); }
+.card p { margin-top: 12px; padding-top: 12px; border-top: 1.5px dashed #e2ddcf; font-size: 15px; line-height: 1.55; color: #3c4844; word-break: keep-all; }
+.empty { text-align: center; color: var(--mist); padding: 30px; }
+footer { color: var(--mist); }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+</style></head><body><svg width="0" height="0" style="position:absolute"><filter id="chalk"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="2.2"/></filter></svg>
+<div class="wrap">
+<div class="side-doodles" aria-hidden="true">
+<div class="doodle side" style="left:-300px;top:300px;width:90px;height:150px;transform:rotate(-14deg)"><svg viewBox="0 0 90 150"><path d="M45 6 C66 26 70 62 62 96 H28 C20 62 24 26 45 6 Z" stroke="#f8f7f2"/><circle cx="45" cy="50" r="11" stroke="#b7d5f0"/>
+<path d="M28 80 L14 102 L28 98 M62 80 L76 102 L62 98" stroke="#edb6c6"/><path d="M36 104 q9 30 18 0" stroke="#f5d87b"/><path d="M42 106 q3 14 6 0" stroke="#f6bf98"/></svg></div>
+<div class="doodle tree" aria-hidden="true"><svg viewBox="0 0 260 520">
+<path d="M70 300 C30 300 18 250 46 226 C26 196 44 150 84 152 C88 108 130 88 160 108 C192 92 232 118 224 156 C254 168 258 214 232 232 C248 268 222 302 190 300 C176 320 150 324 132 310 C112 322 84 318 70 300 Z" stroke="#b5dcc6" stroke-width="3.5"/>
+<path d="M92 200 q10 -12 22 0 M150 160 q10 -12 22 0 M170 240 q10 -12 22 0" stroke="#b5dcc6" stroke-width="2.5" opacity=".7"/>
+<circle cx="120" cy="250" r="7" stroke="#edb6c6"/><circle cx="196" cy="196" r="7" stroke="#edb6c6"/><circle cx="80" cy="262" r="7" stroke="#edb6c6"/>
+<path d="M118 512 C126 490 126 440 124 316 M150 512 C142 490 142 440 144 316" stroke="#d9b48f" stroke-width="3.5"/>
+<path d="M144 380 C156 368 166 360 176 344" stroke="#d9b48f" stroke-width="3"/>
+<path d="M40 514 C90 508 170 518 230 512" stroke="#b5dcc6" stroke-width="3"/>
+<path d="M70 514 l-3 -12 M76 514 l2 -14 M196 514 l-3 -12 M202 514 l2 -14" stroke="#b5dcc6" stroke-width="2.5"/>
+</svg></div>
+<div class="doodle side" style="right:-290px;top:300px;width:120px;height:170px;transform:rotate(6deg)"><svg viewBox="0 0 120 170"><g transform="translate(14,4)"><path d="M46.0 78.9 C6.6 49.3 3.3 26.3 19.7 13.1 C32.9 3.3 42.7 13.1 46.0 23.0 C49.3 13.1 59.1 3.3 72.3 13.1 C88.7 26.3 85.4 49.3 46.0 78.9 Z" stroke="#edb6c6" stroke-width="3.2"/></g>
+<path d="M60 84 l-5 8 h10 Z" stroke="#edb6c6" stroke-width="2.5"/><path d="M60 92 C70 110 50 124 62 140 S 56 160 64 168" stroke="#f8f7f2" stroke-width="2.2" opacity=".8"/>
+<path d="M34 26 q6 -8 14 -6" stroke="#f8f7f2" stroke-width="2.5" opacity=".8"/></svg></div>
+<div class="doodle side" style="right:-150px;top:280px;width:26px;height:26px;transform:rotate(0deg)"><svg viewBox="0 0 26 26"><path d="M13 1 Q14 12 25 13 Q14 14 13 25 Q12 14 1 13 Q12 12 13 1 Z" stroke="#f5d87b" stroke-width="2.5"/></svg></div>
+<div class="doodle side" style="right:-210px;top:560px;width:34px;height:30px;transform:rotate(-10deg)"><svg viewBox="0 0 34 30"><path d="M17.0 29.1 C2.4 18.2 1.2 9.7 7.3 4.9 C12.1 1.2 15.8 4.9 17.0 8.5 C18.2 4.9 21.9 1.2 26.7 4.9 C32.8 9.7 31.6 18.2 17.0 29.1 Z" stroke="#edb6c6" stroke-width="2.8"/></svg></div>
+<div class="doodle side" style="right:-260px;top:610px;width:22px;height:20px;transform:rotate(12deg)"><svg viewBox="0 0 22 20"><path d="M11.0 18.9 C1.6 11.8 0.8 6.3 4.7 3.1 C7.9 0.8 10.2 3.1 11.0 5.5 C11.8 3.1 14.1 0.8 17.3 3.1 C21.2 6.3 20.4 11.8 11.0 18.9 Z" stroke="#b7d5f0" stroke-width="2.5"/></svg></div>
+<div class="doodle side" style="right:-310px;top:520px;width:20px;height:20px;transform:rotate(0deg)"><svg viewBox="0 0 20 20"><path d="M10 1 Q11 9 19 10 Q11 11 10 19 Q9 11 1 10 Q9 9 10 1 Z" stroke="#f8f7f2" stroke-width="2.2"/></svg></div>
+</div>
+<header>
+<div class="doodle d-robot" aria-hidden="true"><svg viewBox="0 0 96 120">
+  <path d="M48 6 v12" stroke="#f8f7f2"/><circle cx="48" cy="6" r="4" stroke="#f5d87b"/>
+  <rect x="18" y="18" width="60" height="44" rx="12" stroke="#f8f7f2"/>
+  <circle cx="36" cy="38" r="3.5" stroke="#f8f7f2" fill="#f8f7f2"/><circle cx="60" cy="38" r="3.5" stroke="#f8f7f2" fill="#f8f7f2"/>
+  <path d="M40 49 q8 6 16 0" stroke="#f8f7f2"/>
+  <path d="M25 47 h4 M67 47 h4" stroke="#edb6c6" stroke-width="4"/>
+  <path d="M10 36 h8 M78 36 h8" stroke="#f8f7f2"/>
+  <rect x="26" y="68" width="44" height="34" rx="8" stroke="#f8f7f2"/>
+  <path d="M40 80 h16 M40 89 h10" stroke="#b7d5f0"/>
+  <path d="M26 78 q-12 6 -14 18 M70 78 q12 6 14 18" stroke="#f8f7f2"/>
+  <path d="M36 102 v12 M60 102 v12" stroke="#f8f7f2"/>
+</svg></div>
+<div class="doodle d-code"><svg viewBox="0 0 70 40"><path d="M18 6 L4 20 L18 34 M52 6 L66 20 L52 34 M40 4 L30 36" stroke="#b7d5f0"/></svg></div>
+<div class="doodle d-star"><svg viewBox="0 0 34 34"><path d="M17 2 L21 12 L32 13 L23 20 L26 31 L17 25 L8 31 L11 20 L2 13 L13 12 Z" stroke="#f5d87b"/></svg></div>
+<div class="doodle d-spark1"><svg viewBox="0 0 22 22"><path d="M11 1 v20 M1 11 h20" stroke="#edb6c6"/></svg></div>
+<div class="doodle d-turtle"><svg viewBox="0 0 130 90">
+  <path d="M22 62 Q26 18 66 16 Q104 18 108 62 Z" stroke="#b5dcc6"/>
+  <path d="M50 22 L44 42 L56 60 M82 22 L88 42 L76 60 M44 42 H88" stroke="#b5dcc6" stroke-width="2.5"/>
+  <circle cx="118" cy="50" r="10" stroke="#b5dcc6"/><circle cx="121" cy="47" r="1.8" stroke="#f8f7f2" fill="#f8f7f2"/>
+  <path d="M116 55 q3 2 6 0" stroke="#f8f7f2" stroke-width="2"/>
+  <path d="M34 62 l-4 14 M54 63 l-2 14 M80 63 l2 14 M98 62 l4 14 M22 60 l-12 6" stroke="#b5dcc6"/>
+  <path d="M6 84 q30 -6 60 0 t60 0" stroke="#f8f7f2" stroke-width="2" opacity=".6"/>
+</svg></div>
+<div class="doodle d-cube"><svg viewBox="0 0 54 58"><path d="M27 4 L50 16 V42 L27 54 L4 42 V16 Z M4 16 L27 28 L50 16 M27 28 V54" stroke="#f5d87b"/></svg></div>
+<div class="doodle d-heart"><svg viewBox="0 0 28 26"><path d="M14 24 C2 15 1 8 6 4 C10 1 13 4 14 7 C15 4 18 1 22 4 C27 8 26 15 14 24 Z" stroke="#edb6c6"/></svg></div>
+<div class="doodle d-loop"><svg viewBox="0 0 90 44"><path d="M4 30 C 20 10, 34 6, 40 20 C 46 34, 30 38, 32 24 C 34 12, 60 8, 86 22" stroke="#f5d87b"/></svg></div>
+<h1><span class="w w1">lalaclass<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C 20 2, 35 9, 52 5 S 85 3, 98 6"/></svg></span> <span class="w w2">수업 사이트<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C 20 2, 35 9, 52 5 S 85 3, 98 6"/></svg></span></h1><div class="tools"><input class="search" id="q" type="search" placeholder="사이트 이름으로 찾기"></div></header>
+<nav class="tabs" id="tabs" role="tablist"></nav>
+<main id="list"></main><p class="empty" id="empty" hidden>찾는 사이트가 없어요. 다른 낱말로 찾아보세요.</p><footer>제작 : 김정이 선생님 · © 2026 lalaclass</footer></div><script>const GROUP=(g,ss)=>`<section style="--c:${g.c};--k:${g.k}"><h2>${g.name}<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M1 5 C 25 8, 50 2, 99 6"/></svg>${g.note?`<small>${g.note}</small>`:''}</h2><div class="grid">${ss.map(s=>`<a class="card" href="${s.url||BASE+s.repo+'/'}" target="_blank" rel="noopener"><div class="top"><div class="ic">${icon(s)}</div><div><h3>${s.title}</h3><span class="tag">${s.tag}</span></div></div><p>${s.desc}</p></a>`).join('')}</div></section>`;</script><script src="sites.js"></script><script>
+let part=localStorage.getItem('hubPart')||PARTS[0].id; if(!PARTS.some(p=>p.id===part)) part=PARTS[0].id;
+const q=document.getElementById('q'), list=document.getElementById('list'), tabs=document.getElementById('tabs');
+const icon=s=>`<svg viewBox="0 0 24 24">${ICONS[s.icon]}</svg>`;
+const RING='<svg class="ring" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M8 22 C 6 8, 40 3, 62 4 C 88 5, 97 14, 94 24 C 90 36, 50 38, 26 35 C 10 33, 3 26, 12 12"/></svg>';
+function drawTabs(){ tabs.innerHTML=PARTS.map(p=>(p.apart?'<span class="sep"></span>':'')+`<button role="tab" style="--k:${p.k}" aria-selected="${p.id===part&&!q.value.trim()}" data-p="${p.id}">${RING}${p.name}</button>`).join(''); }
+tabs.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; part=b.dataset.p; localStorage.setItem('hubPart',part); q.value=''; render(); };
+function render(){ const w=q.value.trim().toLowerCase(); let n=0; const seen=new Set(); drawTabs();
+ // 찾기 낱말이 있으면 모든 탭에서 찾고, 같은 사이트는 한 번만
+ list.innerHTML=GROUPS.filter(g=>w||g.part===part).map(g=>{ const ss=g.sites.filter(s=>{ if(w&&!(s.title+s.desc+s.repo+s.tag).toLowerCase().includes(w)) return false; const key=s.url||s.repo; if(w&&seen.has(key)) return false; seen.add(key); return true; }); n+=ss.length; return ss.length?GROUP(g,ss):''; }).join('');
+ document.getElementById('empty').hidden=!!n; }
+q.oninput=render; render();
+</script></body></html>
