@@ -43,9 +43,8 @@ const GROUPS = [
     { title: '퀴즈 참여 방법 안내', repo: 'lastclass-quiz', url: BASE + 'lastclass-quiz/how.html', tag: 'TV 안내', desc: '접속·이름 쓰기·정답 내기·점수 규칙을 TV로 보여 주는 슬라이드', icon: 'play' },
   ]},
   { part: 'event', k: '#b8dcb0', name: '크리스마스 이벤트', note: '2026 겨울', sites: [
-    { title: '크리스마스 카드 만들기 (저학년)', repo: 'christmas-card', url: BASE + 'christmas-card/make.html', tag: '저학년 수업', desc: '안내를 따라 한 단계씩 코딩해서 내 얼굴과 편지로 팝업 카드 만들기', icon: 'gift' },
-    { title: '크리스마스 카드 만들기 (고학년)', repo: 'christmas-card', url: BASE + 'christmas-card/make-hi.html', tag: '고학년 수업', desc: '미션 하나만 받고 말풍선·효과음·조건 블록으로 자유롭게 코딩하는 카드', icon: 'gift' },
-    { title: '크리스마스 카드 모아보기', repo: 'christmas-card', url: BASE + 'christmas-card/teacher.html', tag: '선생님용', desc: '반별로 학생 카드를 모아 보고, 학부모님께 보낼 문자와 주소를 복사하기', icon: 'grid' },
+    { title: '크리스마스 카드 만들기', repo: 'christmas-card', url: BASE + 'christmas-card/', tag: '학생용', desc: '학교와 학년을 고르고, 내 얼굴과 편지로 팝업 카드를 코딩하기', icon: 'gift' },
+    { title: '크리스마스 카드 모아보기', repo: 'christmas-card', url: BASE + 'christmas-card/teacher.html', tag: '선생님용', desc: '학교별로 학생 카드를 모아 보고, 학부모님께 보낼 문자와 주소를 복사하기', icon: 'grid' },
   ]},
   // 선생님 — 관리 도구만
   { part: 'teacher', k: '#b7d5f0', name: '관리', note: '', sites: [
