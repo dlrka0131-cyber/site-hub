@@ -11,7 +11,7 @@ const PARTS = [
 const S = {
   playground: { title: '코딩 놀이터', repo: 'coding-playground', tag: '연습', desc: '마우스·키보드, 좌표·엔트리 블록·코드 바꾸기 연습 모음', icon: 'play' },
   crayon: { title: '크레용 스케치북', repo: 'crayon-sketchbook', tag: '그림판 연습', desc: '연필·지우개·도형·채우기·글자 도구를 미션 11개로 익히고 자유롭게 그리기 (1~2학년)', icon: 'crayon' },
-  macaron: { title: '마카롱 타자연습', repo: 'macaron-typing', tag: '연습', desc: '한글·영어 자리 익히기와 긴 글 타자', icon: 'keyboard' },
+  macaron: { title: '마카롱 타자연습', repo: 'macaron-typing-V2', tag: '연습', desc: '한글·영어 자리 익히기와 긴 글 타자', icon: 'keyboard' },
   koko: { title: '코코의 코드 탐험', repo: 'koko-code', tag: '3D 게임', desc: '네모 상자 코코와 블록 기차로 사계절 섬 50단계를 여행하는 코딩 게임 (1~2학년)', icon: 'robot' },
   dotori: { title: '도토리 코딩', repo: 'block-class', tag: '수업', desc: '블록을 끼워 맞추며 엔트리 코딩 배우기 (2학년)', icon: 'acorn' },
   craft: { title: '블록크래프트', repo: 'blockcraft', tag: '게임', desc: '3D 블록 세상을 짓고 탐험하는 게임', icon: 'cube' },
