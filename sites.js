@@ -32,7 +32,6 @@ const GROUPS = [
   { part: 'low', k: '#f6bf98', name: '블록크래프트', note: '3D 블록 게임', sites: [S.craft, S.joseon, S.craftCoding] },
   // 방과후 고학년
   { part: 'high', k: '#b5dcc6', name: '파이썬 거북이', note: '', sites: [
-    { title: '거북이 코딩 놀이터', repo: 'coding-turtle', tag: '수업', desc: '파이썬 거북이로 그림 그리며 코딩 배우기', icon: 'turtle' },
     { title: '거북이 코딩 놀이터 (공개판)', repo: 'turtle-playground', tag: '연습', desc: '차시별 미션을 풀며 거북이 코딩 연습', icon: 'turtle' },
   ]},
   { part: 'high', k: '#f6bf98', name: '블록크래프트', note: '3D 블록 게임', sites: [S.craft, S.joseon, S.craftCmd] },
