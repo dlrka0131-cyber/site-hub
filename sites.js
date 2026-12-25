@@ -35,6 +35,9 @@ const GROUPS = [
     { title: '거북이 코딩 놀이터 (공개판)', repo: 'turtle-playground', tag: '연습', desc: '차시별 미션을 풀며 거북이 코딩 연습', icon: 'turtle' },
   ]},
   { part: 'high', k: '#f6bf98', name: '블록크래프트', note: '3D 블록 게임', sites: [S.craft, S.joseon, S.craftCmd] },
+  { part: 'high', k: '#b9d3ee', name: '게임 만들기', note: '', sites: [
+    { title: '게임 공작소', repo: 'game-workshop', tag: '게임 기획', desc: '게임 기획서를 써서 선생님 도장을 받으면 진짜 게임으로 만들어지고, 해 보고 고쳐서 새 버전 내기', icon: 'pencil' },
+  ]},
   { part: 'high', k: '#f5d87b', name: '타자', note: '', sites: [S.macaron] },
   // 이벤트
   { part: 'event', k: '#f4b3b3', name: '종강 이벤트', note: '2026 겨울', sites: [
@@ -48,6 +51,7 @@ const GROUPS = [
   // 선생님 — 관리 도구만
   { part: 'teacher', k: '#b7d5f0', name: '관리', note: '', sites: [
     { title: '코딩 교실 통합 관리', repo: 'coding-class-manager', tag: '선생님용', desc: '반·학생·수업을 한곳에서 관리', icon: 'grid' },
+    { title: '게임 공작소 검토실', repo: 'game-workshop', url: BASE + 'game-workshop/teacher.html', tag: '선생님용', desc: '학생 기획서와 수정 요청을 항목별로 검토하고, 만든 게임을 등록하기', icon: 'pencil' },
     { title: '2027 창체 코딩 스케줄러', repo: 'coding-schedule', tag: '선생님용', desc: '창체 코딩 수업 일정 짜기', icon: 'calendar' },
   ]},
 ];
