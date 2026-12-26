@@ -83,3 +83,9 @@ const ICONS = {
 };
 var ARROW = '<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>';
 
+
+// 12-26 lalaclass 조직으로 옮긴 저장소 — 여기 적힌 것은 새 주소로 연결됨. 나머지도 옮기면 이름만 추가
+const LALA = ['coding-club', 'block-class', 'coding-playground-V2', 'macaron-typing-V2', 'typing-parkour', 'crayon-sketchbook', 'koko-code', 'ramen-shop', 'world-maker', 'turtle-playground', 'blockcraft'];
+GROUPS.forEach(g => g.sites.forEach(s => {
+  if (LALA.includes(s.repo.split('/')[0])) s.url = (s.url || BASE + s.repo + '/').replace(BASE, 'https://lalaclass.github.io/');
+}));
